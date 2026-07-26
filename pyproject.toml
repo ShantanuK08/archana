@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,12 +9,50 @@ description = "Archana - Sanskrit AI Framework"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
+
 authors = [
     { name = "Shantanu Harshal Kavathekar" }
 ]
 
+keywords = [
+    "sanskrit",
+    "nlp",
+    "ai",
+    "tokenizer",
+    "parser"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+dependencies = []
+
+# -----------------------------
+# Add this section
+# -----------------------------
+[project.urls]
+Homepage = "https://github.com/ShantanuK08/archana"
+Repository = "https://github.com/ShantanuK08/archana"
+Issues = "https://github.com/ShantanuK08/archana/issues"
+Documentation = "https://github.com/ShantanuK08/archana/tree/main/src/archana/docs"
+README = "https://github.com/ShantanuK08/archana/blob/main/README.md"
+ASR-Specification = "https://github.com/ShantanuK08/archana/blob/main/src/archana/docs/asr_specification.md"
+
+# -----------------------------
+# Existing setuptools section
+# -----------------------------
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/archana/tests"]
+python_files = ["test_*.py"]
